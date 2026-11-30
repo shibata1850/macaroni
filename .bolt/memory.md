@@ -23,8 +23,8 @@
 
 - Build verification is performed after each styling change (build must pass before reporting done).
 - Lunch and Dinner menu layout chosen as the canonical image-based pattern for all menu sections.
-- User explicitly wants Party Plan/Drink/Dessert to be embedded as images directly on the page like Lunch — not opened in a PDF viewer or iframe.
-- Project currently lacks PDF-to-image conversion functionality; adding it is required to fully unify display.
+- User approved adding PDF-to-image conversion; feature was implemented and Party Plan/Drink/Dessert now load PDFs as images and are embedded directly on the page like Lunch — no PDF viewer, no iframe, no dark/black viewer background, no PDF controls.
+- PDF-to-image conversion functionality has been added to the project; display unification across all menu sections is complete.
 - Existing menu content is preserved when unifying layout — only display/frame changes.
 - Footer image cropping adjusted twice: first removed white guidance area, then expanded crop so the full exterior building is visible.
 - Iterative UI polish: user reports issues by location; assistant inspects and unifies.
@@ -33,5 +33,5 @@
 
 - Assumption: "TOP" refers to the top navigation menu area, not a route or page named Top.
 - No global `.bolt/prompt` provided; styling standards are inferred from user feedback each turn.
-- Pending: whether user will approve adding PDF-to-image conversion so Party Plan/Drink/Dessert can be converted to static images and embedded like Lunch.
+- Resolved: PDF-to-image conversion approved and implemented; all menu sections now unified.
 - Unknown: whether other UI areas still have layout/text/background inconsistencies beyond what has been addressed.
