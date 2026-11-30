@@ -69,7 +69,7 @@ export default function Menu() {
           ) : (
             <iframe
               key={activeMenu.src}
-              className="menu-document"
+              className="menu-document menu-document-pdf"
               src={activeMenu.src}
               title={`${activeMenu.label}メニュー`}
             />
