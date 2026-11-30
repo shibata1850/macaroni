@@ -24,7 +24,7 @@ const InstagramIcon = () => (
 
 const ContactIcon = () => (
   <svg viewBox="0 0 32 32" aria-hidden="true">
-    <path d="M16 14v8M16 10.5v1" />
+    <path d="M16 8v16M16 4v1.5" />
   </svg>
 )
 
