@@ -53,7 +53,6 @@ export default function Menu() {
     }
   }, [requestedId])
   const isImageMenu = activeMenu.src.startsWith('/images/')
-  const isCroppedMenu = Boolean(activeMenu.crop)
 
   return (
     <section className="page" id="page-menu">
@@ -67,15 +66,6 @@ export default function Menu() {
               alt={activeMenu.alt}
               loading="eager"
             />
-          ) : isCroppedMenu ? (
-            <div className={`menu-document-crop menu-document-crop-${activeMenu.crop}`}>
-              <iframe
-                key={activeMenu.src}
-                className="menu-document menu-document-crop-frame"
-                src={activeMenu.src}
-                title={`${activeMenu.label}メニュー`}
-              />
-            </div>
           ) : (
             <iframe
               key={activeMenu.src}
