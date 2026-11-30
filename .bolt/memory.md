@@ -16,13 +16,15 @@
 - Text consistency: same font size, weight, and line height across top menu labels (closed and open states) and guide text.
 - Menu layout: Lunch and Dinner are the reference/standard layout; all other menu sections (Party Plan, Drink, Dessert) should use the same frame and display style.
 - Previously some menu sections had special clipping/custom display — now unified to the standard frame.
-- Footer exterior photo: white guidance area was embedded in the image itself; cropped so only the exterior photo shows.
+- Footer exterior photo: must show the entire building (外観全体); no cropping that cuts the building mid-way.
+- No guidance text or white guidance area in footer — photo only.
+- Footer image cropping done at image/crop level (white was part of the original image, not CSS).
 
 ## Decisions, constraints & rationale
 
 - Build verification is performed after each styling change (build must pass before reporting done).
 - Lunch and Dinner menu layout chosen as the canonical pattern for all menu sections.
-- Footer image cropping done at image/crop level (white was part of the image, not CSS).
+- Footer image cropping adjusted twice: first removed white guidance area, then expanded crop so the full exterior building is visible after over-cropping.
 - Existing menu content is preserved when unifying layout — only display/frame changes.
 - Iterative UI polish: user reports issues by location; assistant inspects and unifies.
 
