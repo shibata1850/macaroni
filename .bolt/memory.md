@@ -14,26 +14,24 @@
 ## Visual design & UX direction
 
 - Text consistency: same font size, weight, and line height across top menu labels (closed and open states) and guide text.
-- Menu layout: Lunch and Dinner are the reference/standard layout (image-based display); all other menu sections must use the same frame, display style, and height.
+- Lunch and Dinner are the reference/standard layout: menu content is embedded directly on the page as static images (no PDF viewer).
+- All menu sections must match Lunch/Dinner display style — image directly pasted on the page, same frame and height.
 - All menu display frames must have white/light background — no dark or black backgrounds anywhere in menu display areas.
-- PDF display areas (Party Plan/Drink/Dessert) had black background issue; both outer container and inner PDF frame forced to light display.
-- Footer exterior photo: must show the entire building (外観全体); no cropping that cuts the building mid-way.
-- No guidance text or white guidance area in footer — photo only.
-- Footer image cropping done at image/crop level (white was part of the original image, not CSS).
+- Footer exterior photo: must show the entire building (外観全体); no cropping that cuts the building mid-way; photo only, no guidance text or white area.
 
 ## Decisions, constraints & rationale
 
 - Build verification is performed after each styling change (build must pass before reporting done).
 - Lunch and Dinner menu layout chosen as the canonical image-based pattern for all menu sections.
-- PDF viewer display and per-section clipping removed in favor of unified image display for all menus.
+- User explicitly wants Party Plan/Drink/Dessert to be embedded as images directly on the page like Lunch — not opened in a PDF viewer or iframe.
+- Project currently lacks PDF-to-image conversion functionality; adding it is required to fully unify display.
 - Existing menu content is preserved when unifying layout — only display/frame changes.
-- Black background on Party Plan etc. fixed by forcing both outer menu container and PDF frame to white/light background.
-- Footer image cropping adjusted twice: first removed white guidance area, then expanded crop so the full exterior building is visible after over-cropping.
+- Footer image cropping adjusted twice: first removed white guidance area, then expanded crop so the full exterior building is visible.
 - Iterative UI polish: user reports issues by location; assistant inspects and unifies.
 
 ## Open questions & assumptions
 
 - Assumption: "TOP" refers to the top navigation menu area, not a route or page named Top.
 - No global `.bolt/prompt` provided; styling standards are inferred from user feedback each turn.
-- Pending: whether PDF content for Party Plan/Drink/Dessert has been or needs to be converted to static images to fully match Lunch/Dinner display.
+- Pending: whether user will approve adding PDF-to-image conversion so Party Plan/Drink/Dessert can be converted to static images and embedded like Lunch.
 - Unknown: whether other UI areas still have layout/text/background inconsistencies beyond what has been addressed.
