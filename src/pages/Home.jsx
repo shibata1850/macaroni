@@ -63,11 +63,15 @@ export default function Home() {
       </section>
 
       <footer className="home-footer">
-        <div className="home-footer-building">
+        <div
+          className="home-footer-building"
+          style={{ overflow: 'hidden', aspectRatio: '1.6' }}
+        >
           <img
             src="/images/footer-shop-info.png"
             alt="macaroni. の店舗外観"
             loading="lazy"
+            style={{ width: '260%', maxWidth: 'none', height: '100%', objectFit: 'cover', objectPosition: 'left center' }}
           />
         </div>
         <div className="home-footer-info">
