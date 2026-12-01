@@ -65,7 +65,7 @@ export default function Home() {
       <footer className="home-footer">
         <div className="home-footer-building">
           <img
-            src="/images/footer-shop-exterior.webp"
+            src="/images/IMG_4599_2.jpeg"
             alt="macaroni. の店舗外観"
             loading="lazy"
           />
