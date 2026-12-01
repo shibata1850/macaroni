@@ -1,9 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { getDocument, GlobalWorkerOptions } from 'pdfjs-dist/legacy/build/pdf.mjs'
-import workerSrc from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url'
+import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { useSearchParams } from 'react-router-dom'
-
-GlobalWorkerOptions.workerSrc = workerSrc
 
 const menuViews = [
   { id: 'lunch', label: 'Lunch', src: '/images/menu-page-03.jpg', alt: 'ランチメニュー' },
@@ -37,7 +34,7 @@ function PdfMenuImage({ src, page = 1, alt }) {
 
   useEffect(() => {
     let cancelled = false
-    const loadingTask = getDocument(src)
+    const loadingTask = getDocument({ url: src, disableWorker: true })
 
     loadingTask.promise
       .then((pdf) => pdf.getPage(page))
